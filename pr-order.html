@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Purchasing Order</title>
+
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="pr-order.css" />
+  <script defer src="admin.js"></script>
+  <script defer src="pr-order.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="top-nav">
+    <div class="left-group">
+      <button id="menuBtn" class="hamburger">☰</button>
+      <img src="logo.png" class="logo" alt="Mariposa Logo" />
+    </div>
+
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="header-right">
+      <p id="welcomeAdmin">Welcome Neon</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <h3 class="menu-title">Menu</h3>
+    <ul>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="request.html">Request</a></li>
+      <li><a href="pending.html" class="active">Pending</a></li>
+      
+      <li><a href="AllUsers.html">All Users</a></li>
+      <li><a href="transactions.html">Transaction Log</a></li>
+    </ul>
+  </aside>
+
+  <main class="admin-main">
+    <div class="po-wrapper">
+      <div class="po-card">
+        <div class="po-header-row">
+          <div class="po-header-text">
+            <h2 class="po-title">MARIPOSA - HOTEL MANGO</h2>
+            <div class="po-subtitle">Purchasing Order</div>
+            <div class="po-number">
+              PR No. <span id="poNumber">—</span>
+            </div>
+          </div>
+          <button id="printBtn" class="po-print-btn" title="Print">
+            🖨
+          </button>
+        </div>
+
+        <div class="po-label-row">
+          <label>Branch:</label>
+          <input id="poBranch" class="po-input-wide" type="text" />
+        </div>
+        <div class="po-label-row">
+          <label>Date:</label>
+          <input id="poDate" class="po-input-wide" type="text" />
+        </div>
+
+        <table class="po-items-table">
+          <thead>
+            <tr>
+              <th>Qty</th>
+              <th>Unit</th>
+              <th>Product</th>
+              <th>Description</th>
+              <th>Supplier</th>
+              <th>Unit Price</th>
+              <th>Total Price</th>
+            </tr>
+          </thead>
+          <tbody id="poItemsBody">
+            <!-- filled by JS -->
+          </tbody>
+        </table>
+
+        <div class="po-grand-row">
+          <span>Grand total:</span>
+          <span id="grandTotalValue">₱0.00</span>
+        </div>
+
+        <!-- Other details (kept simple for now) -->
+        <div class="po-details">
+          <div class="po-label-row">
+            <label>Purpose:</label>
+            <input class="po-input-wide" type="text" />
+          </div>
+          <div class="po-label-row">
+            <label>Address:</label>
+            <input class="po-input-wide" type="text" />
+          </div>
+          <div class="po-label-row">
+            <label>Prepared By:</label>
+            <input class="po-input-wide" type="text" />
+          </div>
+          <div class="po-label-row">
+            <label>Recommended By:</label>
+            <input class="po-input-wide" type="text" />
+          </div>
+          <div class="po-label-row">
+            <label>Noted By:</label>
+            <input class="po-input-wide" type="text" />
+          </div>
+          <div class="po-label-row">
+            <label>Delivery Requested On:</label>
+            <input class="po-input-wide" type="text" />
+          </div>
+        </div>
+
+        <div class="po-footer-bar">
+          <div class="po-left-actions">
+            <button id="saveBtn" class="po-btn po-save hidden">Save</button>
+            <button id="cancelBtn" class="po-btn po-cancel hidden">Cancel</button>
+            <button id="backFromOrder" class="po-btn po-back">← Back</button>
+          </div>
+          <div class="po-right-actions">
+            <button id="editBtn" class="po-btn po-edit">Edit</button>
+            <span class="po-status po-status-approved">Approved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

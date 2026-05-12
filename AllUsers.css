@@ -1,0 +1,208 @@
+/* ===================== MAIN CARD ===================== */
+.allusers-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.allusers-card {
+  background: #fff2f4;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 1100px;
+  padding: 22px 24px 26px;
+}
+
+/* ===================== HEADER ===================== */
+.allusers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.allusers-header h2 {
+  color: #b82030;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.create-btn {
+  background-color: #f46b6b;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.create-btn:hover {
+  background-color: #ff7d7d;
+}
+
+/* ===================== TABLE ===================== */
+.allusers-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.allusers-table th {
+  background-color: #f9b4b6;
+  padding: 8px;
+  border: 1px solid #222;
+  text-align: left;
+  color: #7a1e1e;
+}
+
+.allusers-table td {
+  padding: 7px 8px;
+  border: 1px solid #888;
+  background: #fff;
+}
+
+.allusers-table tr:nth-child(even) td {
+  background: #ffe4e6;
+}
+
+.view-btn {
+  background: #ff6868;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.view-btn:hover {
+  background: #ff8282;
+}
+
+/* ===================== MODALS ===================== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal-window {
+  background: #fff;
+  border-radius: 6px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.3);
+  overflow: hidden;
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  padding: 12px 18px;
+  border-bottom: 1px solid #ccc;
+  background: #ffe2e5;
+  font-weight: bold;
+}
+
+.modal-header.warning {
+  background: #f7d1d1;
+  color: #b00000;
+}
+
+.modal-body {
+  padding: 16px 20px;
+  font-size: 14px;
+}
+
+.modal-body ul {
+  list-style: none;
+  padding: 0;
+}
+
+.modal-body li {
+  margin-bottom: 8px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #ccc;
+}
+
+/* Buttons inside modals */
+.btn-primary {
+  background: #f48c8c;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #e5e5e5;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background: #ff5b5b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+/* Form fields */
+.form-row {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-row input, .form-row select {
+  padding: 6px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .allusers-card {
+    padding: 16px;
+  }
+  .create-btn {
+    padding: 6px 12px;
+  }
+}

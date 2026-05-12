@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Pending Requests</title>
+
+  <!-- Global admin styles & logic -->
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="pending.css" />
+  <script defer src="admin.js"></script>
+
+  <!-- Page specific -->
+  <script defer src="pending.js"></script>
+</head>
+<body>
+  <!-- ===== HEADER (same pattern as Request.html) ===== -->
+  <header class="top-nav">
+    <div class="left-group">
+      <button id="menuBtn" class="hamburger">☰</button>
+      <img src="logo.png" class="logo" alt="Mariposa Logo" />
+    </div>
+
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="header-right">
+      <p id="welcomeAdmin">Welcome Neon</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside id="sidebar">
+    <h3 class="menu-title">Menu</h3>
+    <ul>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="request.html">Request</a></li>
+      <li><a href="pending.html" class="active">Pending</a></li>
+
+      <li><a href="AllUsers.html">All Users</a></li>
+      <li><a href="transactions.html">Transaction Log</a></li>
+    </ul>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="admin-main">
+    <section class="pending-page">
+      <div class="pending-card">
+        <h2 class="pending-title">Pending Requests</h2>
+
+        <div class="pending-table-wrapper">
+          <table class="pending-table">
+            <thead>
+              <tr>
+                <th>Series</th>
+                <th>Requester</th>
+                <th>Date</th>
+                <th>Branch</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTableBody">
+              <!-- Filled by pending.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

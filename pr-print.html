@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Purchasing Order - Print</title>
+    <link rel="stylesheet" href="pr-print.css" />
+  </head>
+  <body>
+    <div class="print-wrapper">
+      <!-- Header block -->
+      <header class="print-header">
+        <div class="header-left">
+          <div class="field-label">Branch Name</div>
+          <div id="branchName" class="field-line"></div>
+
+          <div class="field-label">Address:</div>
+          <div id="address" class="field-line"></div>
+        </div>
+
+        <div class="header-right">
+          <h1 class="po-title">Purchasing Order</h1>
+          <div class="meta-row">
+            <span class="meta-label">PR No.</span>
+            <span id="prNumber" class="meta-value"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Date:</span>
+            <span id="prDate" class="meta-value"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Supplier block -->
+      <section class="supplier-block">
+        <div class="field-label">Supplier Name</div>
+        <div id="supplierName" class="field-line"></div>
+      </section>
+
+      <!-- Items table -->
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Qty</th>
+            <th>Unit</th>
+            <th>Product</th>
+            <th>Description</th>
+            <th>Supplier</th>
+            <th>Unit Price</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody id="itemsBody">
+          <!-- JS will inject rows here -->
+        </tbody>
+      </table>
+
+      <!-- Grand total -->
+      <section class="total-section">
+        <div class="total-line"></div>
+        <div class="total-row">
+          <span class="total-label">Grand total:</span>
+          <span id="grandTotal" class="total-value"></span>
+        </div>
+        <div class="total-line"></div>
+      </section>
+
+      <!-- Signature / footer area -->
+      <section class="signatures">
+        <div class="sig-row">
+          <span>Check #</span>
+        </div>
+
+        <div class="sig-row sig-names">
+          <span>Prepared by: ____________________</span>
+          <span>Received by: ____________________</span>
+        </div>
+
+        <div class="sig-row sig-names">
+          <span>Checked by: ____________________</span>
+          <span>Approved by: ____________________</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="pr-print.js"></script>
+  </body>
+</html>

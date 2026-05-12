@@ -1,0 +1,304 @@
+
+
+/* Reset defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Full height layout */
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: #ffe6ea;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header.top-nav {
+    background: #f8b6b6;
+  color: #5b2014;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.15);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 1000; 
+}
+
+
+.hamburger {
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9b3b1d;
+  margin-right: 10px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.page-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5em;
+  color: #9b3b1d;
+  font-weight: bold;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+
+
+#welcomeAdmin {
+  font-weight: bold;
+  color: #9b3b1d;
+  margin-right: 20px;
+}
+
+#logoutBtn {
+    background: #9b3b1d; 
+  color: #fff; 
+  border: none; 
+  padding: 10px 24px; 
+  border-radius: 24px;
+  font-weight: 800; 
+  cursor: pointer; 
+  transition: background .25s;
+  margin-left: 20px;
+}
+
+#logoutBtn:hover {
+  background-color: #7d3018;
+}
+
+
+
+
+
+.hamburger {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 28px;          
+  line-height: 1;
+  color: #9b3b1a;           
+  padding: 0 6px;
+}
+
+.hamburger:hover {
+  transform: scale(1.1);
+}
+
+
+#sidebar {
+  position: fixed;
+  top: 70px;                        
+  left: 0;
+  width: 220px;
+ height: calc(100% - 70px);
+  background-color: #ffe1e1;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  padding: 16px 12px;
+  box-sizing: border-box;
+  transform: translateX(-100%);     
+  transition: transform 0.25s ease;
+  z-index: 100;
+}
+
+#sidebar.open {
+  transform: translateX(0);        
+}
+
+
+
+
+/* title text "Menu" */
+.menu-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #9b3b1d;
+  margin-left: 25px;  
+  margin-bottom: 0;    
+  
+}
+
+/* list under Menu */
+#sidebar ul {
+  list-style: none;
+  padding-left: 25px;  /* same as before */
+  margin-top: 10px;    /* GAP under "Menu" so highlight isn’t too close */
+}
+
+/* menu items */
+#sidebar ul li {
+  margin-bottom: 14px;
+}
+
+#sidebar ul li a {
+  display: block;
+  padding: 10px 18px 10px 0;  /* LEFT padding 0 so text aligns with "Menu" */
+  border-radius: 8px;
+  text-decoration: none;
+  color: #4a2e2e;
+  transition: 0.2s;
+}
+
+#sidebar ul li a:hover {
+  background: #e7b3b3;
+  color: #9b3b1d;
+}
+
+#sidebar ul li a.active {
+  background: #d79a9a;
+  color: #4a2e2e;
+  font-weight: bold;
+}
+
+
+/* MAIN SECTION */
+main {
+  flex: 1;
+  padding: 40px;
+}
+
+.admin-section {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  padding: 25px 20px;
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1100px;
+}
+
+.admin-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #9b3b1d;
+  font-weight: bold;
+}
+
+/* TABLE DESIGN */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f8b6b6;
+  color: #9b3b1d;
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: #fdf2f2;
+}
+
+/* BUTTONS */
+.action-btn {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.approve {
+  background-color: #9b3b1d;
+  color: white;
+}
+
+.approve:hover {
+  background-color: #7d3018;
+}
+
+.reject {
+  background-color: #ccc;
+  color: #333;
+}
+
+.reject:hover {
+  background-color: #a0a0a0;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #f8b6b6;
+  color: #4a2e2e;
+  font-weight: bold;
+  margin-top: auto;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+/* Match PR Header Welcome layout */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* spacing between welcome text and logout button */
+  font-size: 16px;
+}
+
+.header-right p {
+  color: #9b3b1d;
+  font-weight: bold;
+}
+
+.header-right button {
+  background: #9b3b1d;
+  padding: 7px 20px;
+  border-radius: 20px;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.header-right button:hover {
+  background: #7d3018;
+}
+
+
+/* Left side grouping for hamburger + logo */
+.left-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+

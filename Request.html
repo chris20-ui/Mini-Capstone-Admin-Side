@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - PR Requests</title>
+
+  <!-- Global admin styles (keep your existing file) -->
+  <link rel="stylesheet" href="admin.css" />
+
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="request.css" />
+
+  <!-- Global header / sidebar logic (keep your existing file) -->
+  <script defer src="admin.js"></script>
+
+  <!-- Page-specific logic -->
+  <script defer src="request.js"></script>
+</head>
+<body>
+
+  <!-- ========== HEADER (unchanged) ========== -->
+  <header class="top-nav">
+    <div class="left-group">
+      <button id="menuBtn" class="hamburger">☰</button>
+      <img src="logo.png" class="logo" alt="Mariposa Logo" />
+    </div>
+
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="header-right">
+      <p id="welcomeAdmin">Welcome Neon</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ========== SIDEBAR (unchanged) ========== -->
+  <aside id="sidebar">
+    <h3 class="menu-title">Menu</h3>
+    <ul>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="request.html" class="active">Requests</a></li>
+      <li><a href="pending.html">Pending</a></li>
+      
+      <li><a href="AllUsers.html">All Users</a></li>
+      <li><a href="transactions.html">Transaction Log</a></li>
+    </ul>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="admin-main">
+    <section class="requests-page">
+
+      <div class="requests-card">
+        <!-- TOP FILTER BAR -->
+        <div class="requests-top-row">
+          <!-- LEFT: STATUS FILTER -->
+          <div class="requests-left">
+            <div class="filter-block">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter">
+                <option value="all">All</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- RIGHT: SEARCH BAR -->
+          <div class="requests-search">
+            <input
+              id="requestSearch"
+              type="text"
+              placeholder="Search by series or requester"
+            />
+            <span class="search-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="requests-table-wrapper">
+          <table class="requests-table">
+            <thead>
+              <tr>
+                <th>Series</th>
+                <th>Requester</th>
+                <th>Date</th>
+                <th>Branch</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTableBody">
+              <!-- Filled by request.js -->
+            </tbody>
+          </table>
+
+          <div id="noRecords" class="no-records">No records found.</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (unchanged) ========== -->
+  <footer>
+    <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

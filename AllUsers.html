@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - All Users</title>
+
+  <!-- Global admin layout & sidebar hover -->
+  <link rel="stylesheet" href="admin.css" />
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="AllUsers.css" />
+
+  <!-- Sidebar and logout logic -->
+  <script defer src="admin.js"></script>
+
+  <!-- Page logic -->
+  <script defer src="AllUsers.js"></script>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="top-nav">
+    <div class="left-group">
+      <button id="menuBtn" class="hamburger">☰</button>
+      <img src="logo.png" class="logo" alt="Mariposa Logo">
+    </div>
+
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="header-right">
+      <p id="welcomeAdmin">Welcome Neon</p>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside id="sidebar">
+    <h3 class="menu-title">Menu</h3>
+    <ul>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="Request.html">Requests</a></li>
+      <li><a href="pending.html">Pending</a></li>
+      
+      <li><a href="AllUsers.html" class="active">All Users</a></li>
+      <li><a href="transactions.html">Transaction Log</a></li>
+    </ul>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="admin-main">
+    <section class="allusers-page">
+
+      <div class="allusers-card">
+        <div class="allusers-header">
+          <h2>All User / Create Account</h2>
+          <button id="openCreateModalBtn" class="create-btn">+ Create Account</button>
+        </div>
+
+        <div class="allusers-table-wrapper">
+          <table class="allusers-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Gmail</th>
+                <th>ID</th>
+                <th>Department / Branch</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+  </footer>
+
+  <!-- ========== CREATE ACCOUNT MODAL ========== -->
+  <div id="createModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>Create Account</h3>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Name:</label>
+          <input type="text" id="nameInput" />
+        </div>
+
+        <div class="form-row">
+          <label>Gmail:</label>
+          <input type="email" id="emailInput" placeholder="christian.aguilar@gmail.com" />
+        </div>
+
+        <div class="form-row">
+          <label>ID:</label>
+          <select id="idSelect"></select>
+        </div>
+
+        <div class="form-row">
+          <label>Department / Branch:</label>
+          <input type="text" id="deptInput" readonly />
+        </div>
+
+        <p class="hint">
+          • Name: letters and spaces only (max 60 chars).<br>
+          • Gmail username (before @gmail.com) must be 6–30 chars.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="createCancelBtn" class="btn-secondary">Cancel</button>
+        <button id="createNextBtn" class="btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirmCreateModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header warning">
+        <h3>⚠ Confirm Information</h3>
+      </div>
+      <div class="modal-body confirm-body">
+        <p>Does the information below look correct?</p>
+        <ul>
+          <li><b>Name:</b> <span id="confirmName"></span></li>
+          <li><b>Gmail:</b> <span id="confirmEmail"></span></li>
+          <li><b>ID:</b> <span id="confirmId"></span></li>
+          <li><b>Department:</b> <span id="confirmDept"></span></li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelConfirmCreateBtn" class="btn-secondary">Cancel</button>
+        <button id="confirmCreateBtn" class="btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW / DEACTIVATE MODAL -->
+  <div id="viewUserModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>User Details</h3>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><b>Name:</b> <span id="viewName"></span></li>
+          <li><b>Gmail:</b> <span id="viewEmail"></span></li>
+          <li><b>ID:</b> <span id="viewId"></span></li>
+          <li><b>Department:</b> <span id="viewDept"></span></li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button id="deactivateBtn" class="btn-danger">Deactivate</button>
+        <button id="viewCancelBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEACTIVATE CONFIRM MODAL -->
+  <div id="deactivateConfirmModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header warning">
+        <h3>⚠ Deactivate Account</h3>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to deactivate this account?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="deactivateNoBtn" class="btn-secondary">No</button>
+        <button id="deactivateYesBtn" class="btn-primary">Yes</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pending – Purchasing Request</title>
+
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="pending.css" />
+  <script defer src="admin.js"></script>
+  <script defer src="pending-view.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="top-nav">
+    <div class="left-group">
+      <button id="menuBtn" class="hamburger">☰</button>
+      <img src="logo.png" class="logo" alt="Mariposa Logo" />
+    </div>
+
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="header-right">
+      <p id="welcomeAdmin">Welcome Neon</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <h3 class="menu-title">Menu</h3>
+    <ul>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="request.html">Request</a></li>
+      <li><a href="pending.html" class="active">Pending</a></li>
+      
+      <li><a href="AllUsers.html">All Users</a></li>
+      <li><a href="transactions.html">Transaction Log</a></li>
+    </ul>
+  </aside>
+
+  <main class="admin-main">
+    <div class="pr-view-wrapper">
+      <div class="pr-view-card">
+        <h2 class="pr-header-title">MARIPOSA - HOTEL MANGO</h2>
+        <div class="pr-header-sub">Purchasing Request</div>
+        <div class="pr-header-no">PR No. <span id="prNumber">—</span></div>
+
+        <div class="pr-label-row">
+          <label>Branch:</label>
+          <input class="pr-input-wide" type="text" id="branchField" />
+        </div>
+        <div class="pr-label-row">
+          <label>Date:</label>
+          <input class="pr-input-wide" type="text" id="dateField" />
+        </div>
+
+        <table class="pr-items-table">
+          <thead>
+            <tr>
+              <th>Qty</th>
+              <th>Unit</th>
+              <th>Product</th>
+              <th>Description</th>
+              <th>Supplier</th>
+              <th>Unit Price</th>
+              <th>Total Price</th>
+            </tr>
+          </thead>
+          <tbody id="prItemsBody">
+            <!-- For now static; backend will fill -->
+            <tr>
+              <td>10</td>
+              <td>pcs</td>
+              <td>Bath towel</td>
+              <td>White hotel bath towel</td>
+              <td>Sample Supplier Inc.</td>
+              <td>₱120.00</td>
+              <td>₱1,200.00</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>box</td>
+              <td>Tissue</td>
+              <td>Facial tissue</td>
+              <td>Sample Supplier Inc.</td>
+              <td>₱80.00</td>
+              <td>₱400.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pr-footer-fields">
+          <div class="pr-label-row">
+            <label>Purpose:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+          <div class="pr-label-row">
+            <label>Last Purchase Date:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+          <div class="pr-label-row">
+            <label>Address:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+          <div class="pr-label-row">
+            <label>Prepared By:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+          <div class="pr-label-row">
+            <label>Recommended By:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+          <div class="pr-label-row">
+            <label>Noted By:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+          <div class="pr-label-row">
+            <label>Delivery Requested On:</label>
+            <input class="pr-input-wide" type="text" />
+          </div>
+        </div>
+
+        <div class="pr-bottom-bar">
+          <div>
+            <button id="backFromPending" class="pr-back-btn">← Back</button>
+          </div>
+          <div>
+            <button id="acceptBtn" class="pr-accept-btn">Accept</button>
+            <button id="rejectBtn" class="pr-reject-btn">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

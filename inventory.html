@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Inventory</title>
+
+  <!-- Global admin layout (keep your existing styles/behavior) -->
+  <link rel="stylesheet" href="admin.css">
+
+  <!-- Inventory page styles -->
+  <link rel="stylesheet" href="inventory.css">
+
+  <!-- Existing sidebar + header behavior -->
+  <script defer src="admin.js"></script>
+
+  <!-- Inventory logic -->
+  <script defer src="inventory.js"></script>
+</head>
+
+<body>
+
+<!-- ===================== HEADER (unchanged structure) ===================== -->
+<header class="top-nav">
+  <div class="left-group">
+    <!-- keeps your hamburger animation working via admin.js -->
+    <button id="menuBtn" class="hamburger">☰</button>
+    <img src="logo.png" class="logo" alt="Mariposa Logo">
+  </div>
+
+  <h1 class="page-title">Admin Dashboard</h1>
+
+  <div class="header-right">
+    <p id="welcomeAdmin">Welcome Neon</p>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<!-- ===================== SIDEBAR (unchanged) ===================== -->
+<aside id="sidebar">
+  <h3 class="menu-title">Menu</h3>
+  <ul>
+    <li><a href="inventory.html" class="active">Inventory</a></li>
+    <li><a href="request.html">Request</a></li>
+    <li><a href="pending.html">Pending</a></li>
+ 
+    <li><a href="AllUsers.html">All Users</a></li>
+    <li><a href="transactions.html">Transaction Log</a></li>
+  </ul>
+</aside>
+
+<!-- ===================== MAIN ===================== -->
+<main class="admin-main">
+  <section class="inventory-page">
+
+    <!-- TOP ACTION BUTTONS (always visible) -->
+    <div class="inventory-actions">
+      <button id="editBtn" class="control-btn edit">Edit</button>
+      <button id="saveBtn" class="control-btn save">Save</button>
+      <button id="cancelBtn" class="control-btn cancel">Cancel</button>
+      <button id="addRowBtn" class="control-btn add">+</button>
+      <button id="deleteRowBtn" class="control-btn delete">−</button>
+    </div>
+
+    <!-- Inventory main card -->
+    <div class="inventory-card" id="inventoryCard">
+
+      <!-- TOP FILTER BAR -->
+      <div class="inventory-top-row">
+
+        <div class="inventory-left">
+
+          <!-- CATEGORY DROPDOWN -->
+          <div class="filter-block">
+            <label>Category</label>
+            <select id="categorySelect">
+              <option value="all">All Categories</option>
+              <option value="PCS">PCS</option>
+              <option value="SET">SET</option>
+              <option value="PAIR">PAIR</option>
+              <option value="BOX">BOX</option>
+              <option value="PK">PK</option>
+              <option value="CTN">CTN</option>
+              <option value="ROLL">ROLL</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="ML">ML</option>
+            </select>
+          </div>
+
+          <!-- ITEM DROPDOWN (depends on category) -->
+          <div class="filter-block">
+            <label>Item</label>
+            <select id="itemSelect" disabled>
+              <option value="all">Select Category First</option>
+            </select>
+          </div>
+
+          <!-- SORT DROPDOWN -->
+          <div class="filter-block">
+            <label>Sort by</label>
+            <select id="statusSortSelect">
+              <option value="all">All Stock</option>
+              <option value="full">Full Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="inventory-search">
+          <input id="inventorySearch" type="text" placeholder="Search Item.....">
+          <span class="search-icon">&#128269;</span>
+        </div>
+
+      </div> <!-- end top row -->
+
+      <!-- ===================== TABLE ===================== -->
+      <div class="inventory-table-wrapper">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll"></th>
+              <th>Key</th>
+              <th>Product Name</th>
+              <th>No. of Stock</th>
+              <th>Add Stock</th>
+              <th class="edit-only">Low Stock Setting</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="inventoryTableBody">
+            <!-- Start empty; use + button to add rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- STATUS LEGEND -->
+      <div class="inventory-legend">
+        <span class="legend-item"><span class="legend-dot full"></span>Full Stock</span>
+        <span class="legend-item"><span class="legend-dot low"></span>Low Stock</span>
+        <span class="legend-item"><span class="legend-dot out"></span>Out of Stock</span>
+      </div>
+
+    </div> <!-- /inventory-card -->
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+</footer>
+
+<!-- ===================== MULTI-ROW EDIT MODAL ===================== -->
+<div id="editModal" class="modal-overlay">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2>Edit Selected Items</h2>
+      <span id="modalClose" class="modal-close-btn">&times;</span>
+    </div>
+
+    <div class="modal-body">
+      <form id="modalForm">
+        <!-- JS injects selected rows here -->
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button id="modalSaveBtn" class="modal-save-btn">Save Changes</button>
+      <button id="modalCancelBtn" class="modal-cancel-btn">Cancel</button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

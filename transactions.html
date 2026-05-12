@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Transaction Log</title>
+
+  <!-- Global admin layout (header, sidebar, hover, colors) -->
+  <link rel="stylesheet" href="admin.css" />
+
+  <!-- Page-specific styles for audit log -->
+  <link rel="stylesheet" href="transactions.css" />
+
+  <!-- Sidebar + logout logic (same file you use everywhere) -->
+  <script defer src="admin.js"></script>
+
+  <!-- Page logic for the audit log -->
+  <script defer src="transactions.js"></script>
+</head>
+<body>
+  <!-- ======= HEADER ======= -->
+  <header class="top-nav">
+    <div class="left-group">
+      <!-- ☰ works because admin.js already listens to #menuBtn -->
+      <button id="menuBtn" class="hamburger" aria-label="Toggle menu">☰</button>
+      <img src="logo.png" alt="Mariposa Logo" class="logo">
+    </div>
+
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div class="header-right">
+      <p id="welcomeAdmin">Welcome Neon</p>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ======= SIDEBAR ======= -->
+  <!-- Hover transition stays because we don't touch admin.css -->
+  <aside id="sidebar">
+    <h3 class="menu-title">Menu</h3>
+    <ul>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="Request.html">Requests</a></li>
+      <li><a href="pending.html">Pending</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="AllUsers.html">All Users</a></li>
+      <li><a href="transactions.html" class="active">Transaction Log</a></li>
+    </ul>
+  </aside>
+
+  <!-- ======= MAIN CONTENT ======= -->
+  <main class="admin-main">
+    <section class="tx-page">
+
+      <div class="tx-card">
+        <!-- Top row: title + filters -->
+        <div class="tx-header-row">
+          <div>
+            <h2>Transaction Log / Audit Trail</h2>
+            <p class="tx-subtitle">
+              Monitoring user activity across the system.
+            </p>
+          </div>
+
+          <div class="tx-filters">
+            <label>
+           <label>
+  Role:
+  <select id="roleFilter">
+    <option value="All">All</option>
+    <option value="Admin">Admin (PO)</option>
+    <option value="PR">PR</option>
+  </select>
+</label>
+
+
+            <label>
+              Search:
+              <input type="text" id="searchInput"
+                     placeholder="Name or activity..." />
+            </label>
+          </div>
+        </div>
+
+        <!-- Audit table -->
+        <div class="tx-table-wrapper">
+          <table class="tx-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Activity</th>
+                <th>Date &amp; Time</th>
+                <th>Department / Branch</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <!-- Rows are injected by transactions.js
+                   In PHP later, you can also echo <tr> rows here. -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tx-footer-row">
+          <span id="txCountLabel">0 records</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <p>&copy; 2025 Mariposa System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

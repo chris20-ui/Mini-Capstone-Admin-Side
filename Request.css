@@ -1,0 +1,169 @@
+/* =========================================
+   PR REQUESTS PAGE
+   Card layout like Inventory (B.2)
+   ========================================= */
+
+.requests-page {
+  /* make sure there is space under header */
+  padding-top: 20px;
+}
+
+/* Centered white card */
+.requests-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px 24px 26px;
+  width: 95%;
+  max-width: 1300px;
+  margin: 30px auto 0; /* pushes it down from header */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================
+   TOP FILTER ROW
+   ========================= */
+.requests-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.requests-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.filter-block label {
+  display: block;
+  font-size: 13px;
+  color: #8a3a2a;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.filter-block select {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 2px solid #e7b1b1;
+  background: #ffe1e1;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* =========================
+   SEARCH BAR (RIGHT)
+   ========================= */
+.requests-search {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+}
+
+.requests-search input {
+  width: 100%;
+  padding: 8px 34px 8px 12px;
+  border-radius: 20px;
+  border: 2px solid #e77d7d;
+  font-size: 13px;
+  outline: none;
+}
+
+.requests-search input::placeholder {
+  color: #c07f7f;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #e77d7d;
+}
+
+/* =========================
+   TABLE
+   ========================= */
+.requests-table-wrapper {
+  margin-top: 4px;
+}
+
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.requests-table th,
+.requests-table td {
+  border: 1px solid #b1b1b1;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.requests-table th {
+  background: #f8b6b6;
+  color: #7d2d2d;
+  font-weight: bold;
+}
+
+.requests-table td:nth-child(1),
+.requests-table td:nth-child(3),
+.requests-table td:nth-child(4),
+.requests-table td:nth-child(6) {
+  text-align: center;
+}
+
+/* No records text */
+.no-records {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #a05d5d;
+  display: none; /* shown by JS when needed */
+}
+
+/* =========================
+   STATUS PILL COLORS
+   ========================= */
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-approved {
+  color: #ffffff;
+  background-color: rgb(46, 174, 79); /* green 46,174,79 */
+}
+
+.status-rejected {
+  color: #ffffff;
+  background-color: #e74c3c; /* red */
+}
+
+/* =========================
+   VIEW BUTTON
+   ========================= */
+.view-btn {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #ff9f9f;
+  color: #7d2d2d;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.view-btn:hover {
+  background: #ff8585;
+}

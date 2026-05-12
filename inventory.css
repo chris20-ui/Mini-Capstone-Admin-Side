@@ -1,0 +1,394 @@
+/* ====================================================
+   MAIN CARD — WIDER (Inventory needs large layout)
+   ==================================================== */
+.inventory-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 25px 30px 30px;
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-shadow: 0 0 12px rgba(0,0,0,0.18);
+}
+
+/* Put a bit of breathing space under header */
+.inventory-page {
+  padding-top: 15px;
+}
+
+/* ====================================================
+   TOP FILTER BAR (CATEGORY + ITEM + SORT + SEARCH)
+   ==================================================== */
+.inventory-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: nowrap;
+  margin-bottom: 18px;
+}
+
+.inventory-left {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.filter-block label {
+  font-size: 13px;
+  color: #8a3a2a;
+  font-weight: bold;
+}
+
+.filter-block select {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 2px solid #e7b1b1;
+  background: #ffe1e1;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ====================================================
+   SEARCH BAR RIGHT SIDE
+   ==================================================== */
+.inventory-search {
+  position: relative;
+  width: 480px;
+  max-width: 100%;
+}
+
+.inventory-search input {
+  width: 100%;
+  padding: 8px 36px 8px 12px;
+  border: 2px solid #e77d7d;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #e77d7d;
+}
+
+/* ====================================================
+   ACTION BUTTONS (Edit / Save / Cancel / + / -)
+   ==================================================== */
+.inventory-actions {
+  display: flex;
+  gap: 10px;
+  margin: 12px auto 8px;
+  width: 95%;
+  max-width: 1400px;
+}
+
+.control-btn {
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* individual colors */
+.control-btn.edit {
+  background: #ffd7d7;
+  color: #8a2929;
+}
+
+.control-btn.save {
+  background: #8a2929;
+  color: #ffffff;
+}
+
+.control-btn.cancel {
+  background: #fbe1e1;
+  color: #8a2929;
+}
+
+.control-btn.add,
+.control-btn.delete {
+  background: #f4bcbc;
+  color: #8a2929;
+}
+
+.control-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* ====================================================
+   TABLE
+   ==================================================== */
+.inventory-table-wrapper {
+  margin-top: 8px;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.inventory-table th,
+.inventory-table td {
+  border: 1px solid #b1b1b1;
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.inventory-table th {
+  background: #f8b6b6;
+  color: #7d2d2d;
+  font-weight: bold;
+}
+
+.qty-text {
+  font-weight: bold;
+}
+
+/* ====================================================
+   STOCK BUTTONS (+ / -)
+   ==================================================== */
+.small-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f4bcbc;
+  border: 2px solid #f4bcbc;
+  color: #9b3b1d;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.small-btn:hover {
+  background: #e9a8a8;
+  border-color: #e9a8a8;
+}
+
+/* ====================================================
+   LOW STOCK COLUMN (hidden unless edit mode)
+   ==================================================== */
+#inventoryCard .edit-only {
+  display: none;
+}
+
+#inventoryCard.edit-mode .edit-only {
+  display: table-cell;
+}
+
+/* ====================================================
+   STATUS COLORS
+   ==================================================== */
+.status-full {
+  background-color: #6fdb83 !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+.status-low {
+  background-color: #ffe08a !important;
+  color: #000 !important;
+  font-weight: bold;
+}
+
+.status-out {
+  background-color: #ff7a7a !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+/* ====================================================
+   LEGEND
+   ==================================================== */
+.inventory-legend {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.full { background: #6fdb83; }
+.legend-dot.low  { background: #ffe08a; }
+.legend-dot.out  { background: #ff7a7a; }
+
+/* ====================================================
+   MULTI-ROW EDIT MODAL  (Pink Theme)
+   ==================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #ffe1e1;
+  width: 600px;
+  max-height: 80%;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 0 14px rgba(0,0,0,0.3);
+  animation: modalPop 0.25s ease;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  color: #8a2929;
+}
+
+.modal-close-btn {
+  font-size: 26px;
+  cursor: pointer;
+  color: #8a2929;
+}
+
+.modal-body input {
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  border: 2px solid #e7b1b1;
+  border-radius: 6px;
+}
+
+.modal-row-block {
+  background: #fff3f3;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.modal-row-block h4 {
+  margin: 0 0 6px;
+  color: #8a2929;
+  font-size: 13px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.modal-save-btn {
+  background: #8a2929;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+}
+
+.modal-cancel-btn {
+  background: #f4bcbc;
+  color: #8a2929;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* Simple responsive tweak so card fits on smaller widths */
+@media (max-width: 900px) {
+  .inventory-top-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inventory-left {
+    flex-wrap: wrap;
+  }
+
+  .inventory-search {
+    width: 100%;
+  }
+}
+
+/* ====================================================
+   FIX BUTTON & CARD POSITIONING (Centered Layout)
+   ==================================================== */
+
+.inventory-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;        /* push whole section down from header */
+}
+
+/* space out the top buttons from header */
+.inventory-actions {
+  margin-top: 25px;        /* space below header */
+  margin-bottom: 15px;     /* small gap before card */
+  justify-content: flex-start;
+  width: 95%;
+  max-width: 1400px;
+  position: relative;
+  z-index: 5;
+}
+
+/* center the main card under the buttons */
+.inventory-card {
+  margin: 0 auto 50px;     /* add bottom margin too */
+  position: relative;
+  top: 0;
+}
+
+
+/* ======================================================
+   INLINE EDITING STYLES
+   ====================================================== */
+.key-cell, .name-cell {
+  position: relative;
+}
+
+.key-input, .name-input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #e0a0a0;
+  border-radius: 4px;
+  font-size: 13px;
+  display: block;
+  box-sizing: border-box;
+}
+
+.edit-mode .edit-only {
+  display: table-cell !important;
+}
